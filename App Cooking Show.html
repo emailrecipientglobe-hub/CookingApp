@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Home kitchen</title>
+<meta name="claude:search" content="A cosy recipe app in soft sage green, toasted peach and vanilla cream. Browse and search home-cooking recipes by category, open one to scale servings, tick off ingredients and follow steps, save favourites and build a shopping list. Feels like a calm recipe box or cookbook app.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* 60% vanilla cream, 30% sage, 10% toasted peach */
+:root{color-scheme:light dark;--bg:light-dark(#F7F2E8,#1d221b);--card:light-dark(#fffdf8,#272d24);--sage:light-dark(#91A684,#91A684);--sage-soft:light-dark(#e3e9dc,#323a2e);--sage-ink:light-dark(#4d5e43,#b9c9ad);--peach:#D49A76;--peach-soft:light-dark(#f6e3d6,#4a3a2f);--ink:light-dark(#2f3529,#f3eee3);--mute:light-dark(#6c7264,#b3b6aa);--line:light-dark(#e8e0cf,#363d32)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip;padding-bottom:84px}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.1;margin:0}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--peach);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px}
+.small{font-size:13px;color:var(--mute)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--sage);color:#1f2a1a}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:18px}
+.logo{display:flex;align-items:center;gap:10px;font-family:Fraunces,serif;font-size:20px;font-weight:600}
+.logo svg{width:34px;height:34px}
+.hello{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:24px;align-items:center;padding:22px 18px 30px}
+.hello h1{font-size:clamp(32px,6vw,50px);color:#1f2a1a}
+.hello p{margin:10px 0 18px;font-size:17px;max-width:34ch;color:#26331f}
+.search{display:flex;align-items:center;gap:10px;background:#F7F2E8;border-radius:999px;padding:0 18px;height:52px;max-width:460px;box-shadow:0 6px 18px -10px rgba(40,50,30,.5)}
+.search input{flex:1;border:0;background:none;font:inherit;font-size:16px;color:#2f3529;height:100%}
+.search input:focus{outline:none}.search:focus-within{outline:3px solid var(--peach)}
+.search svg{width:20px;height:20px;flex:none;color:#6c7264}
+.heroart{width:100%;max-width:400px;justify-self:center}
+.navbtn{display:flex;gap:6px}
+.navbtn button{padding:10px 14px;border-radius:999px;font-weight:700;font-size:15px;min-height:44px;color:#1f2a1a}
+.navbtn button[aria-current=true]{background:#F7F2E8}
+@media(max-width:700px){.hello{grid-template-columns:1fr;padding-bottom:24px}.heroart{max-width:260px;order:-1}.navbtn{display:none}}
+</style>
+<header>
+  <div class="wrap top">
+    <div class="logo"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#F7F2E8"/><path d="M9 21h22a11 11 0 0 1-22 0z" fill="#D49A76"/><path d="M15 16c0-3 3-3 3-6M21 16c0-3 3-3 3-6" stroke="#4d5e43" stroke-width="2" fill="none" stroke-linecap="round"/></svg>Home kitchen</div>
+    <nav class="navbtn" aria-label="Main">
+      <button data-view="home" aria-current="true">Recipes</button>
+      <button data-view="saved">Saved</button>
+      <button data-view="list">Shopping list</button>
+    </nav>
+  </div>
+  <div class="wrap hello">
+    <div>
+      <h1 id="greet">Good evening. What's cooking?</h1>
+      <p>Simple, honest recipes for every kitchen and every table.</p>
+      <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Search recipes or ingredients" aria-label="Search recipes or ingredients"></label>
+    </div>
+    <svg class="heroart" viewBox="0 0 400 300" aria-hidden="true">
+      <ellipse cx="200" cy="262" rx="170" ry="18" fill="#7d9270"/>
+      <rect x="40" y="200" width="320" height="62" rx="14" fill="#c98c66"/>
+      <rect x="40" y="200" width="320" height="14" rx="7" fill="#D49A76"/>
+      <path d="M95 200a105 70 0 0 1 210 0z" fill="#F7F2E8"/>
+      <path d="M110 200a90 52 0 0 1 180 0z" fill="#e8b48f"/>
+      <circle cx="160" cy="178" r="14" fill="#c4553f"/><circle cx="200" cy="168" r="15" fill="#d6684f"/><circle cx="240" cy="180" r="13" fill="#c4553f"/>
+      <path d="M178 190q10-14 22-4M215 192q10-12 20-2" stroke="#5d7a4c" stroke-width="6" fill="none" stroke-linecap="round"/>
+      <circle cx="185" cy="186" r="5" fill="#f2d48a"/><circle cx="222" cy="168" r="5" fill="#f2d48a"/>
+      <path d="M170 120c-8-14 8-22 0-38M200 116c-8-14 8-22 0-38M230 120c-8-14 8-22 0-38" stroke="#F7F2E8" stroke-width="5" fill="none" stroke-linecap="round" opacity=".8"/>
+      <rect x="300" y="96" width="14" height="110" rx="7" fill="#a46e4e" transform="rotate(18 307 150)"/>
+      <ellipse cx="292" cy="92" rx="18" ry="26" fill="#b57b58" transform="rotate(18 292 92)"/>
+      <circle cx="70" cy="150" r="22" fill="#F7F2E8"/><path d="M60 150q10-18 20 0q-10 14-20 0z" fill="#5d7a4c"/>
+    </svg>
+  </div>
+</header>
+
+<style>
+main{padding:22px 0 10px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 18px 12px;margin:0 -18px;scrollbar-width:none}
+.chips button{flex:none;min-height:44px;padding:0 18px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-weight:700;font-size:15px}
+.chips button[aria-pressed=true]{background:var(--sage-ink);color:var(--bg);border-color:transparent}
+.sechead{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:14px 0 14px}
+.sechead h2{font-size:26px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:18px}
+.card{background:var(--card);border-radius:22px;overflow:hidden;border:1px solid var(--line);text-align:start;display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s;position:relative}
+.card:hover{transform:translateY(-3px);box-shadow:0 14px 30px -18px rgba(60,70,40,.45)}
+.card .pic{aspect-ratio:4/3;display:block}
+.card .body{padding:14px 16px 16px;display:grid;gap:6px}
+.card h3{font-size:19px}
+.meta{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;color:var(--mute)}
+.meta span{display:inline-flex;align-items:center;gap:5px}
+.meta svg{width:15px;height:15px}
+.tag{position:absolute;top:12px;left:12px;background:var(--bg);color:var(--sage-ink);font-size:13px;font-weight:800;padding:4px 10px;border-radius:999px}
+.heart{position:absolute;top:8px;right:8px;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--bg)}
+.heart svg{width:22px;height:22px}
+.heart[aria-pressed=true] path{fill:var(--peach);stroke:var(--peach)}
+.empty{padding:40px 20px;text-align:center;color:var(--mute);background:var(--card);border-radius:22px;border:1px dashed var(--line)}
+.feature{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:var(--peach-soft);border-radius:26px;overflow:hidden;margin-bottom:8px;text-align:start;width:100%}
+.feature .pic{height:100%;min-height:220px;width:100%}
+.feature .txt{padding:26px;display:grid;gap:10px;align-content:center}
+.feature .kick{font-weight:800;color:var(--sage-ink);font-size:14px}
+.feature h3{font-size:clamp(24px,3.5vw,34px)}
+.feature p{margin:0;color:var(--mute)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;border-radius:999px;background:var(--peach);color:#2a1d14;font-weight:800;justify-self:start}
+.btn.ghost{background:var(--sage-soft);color:var(--sage-ink)}
+@media(max-width:640px){.feature{grid-template-columns:1fr}.feature .pic{min-height:180px;aspect-ratio:16/9}}
+</style>
+<main class="wrap">
+  <section id="v-home">
+    <div class="chips" id="chips" role="toolbar" aria-label="Categories"></div>
+    <button class="feature" id="feature"></button>
+    <div class="sechead"><h2 id="gridTitle">All recipes</h2><span class="small" id="count"></span></div>
+    <div class="grid" id="grid"></div>
+    <p class="small" style="margin-top:18px">Sample recipes to get you started.</p>
+  </section>
+
+  <section id="v-saved" hidden>
+    <div class="sechead"><h2>Saved recipes</h2><span class="small" id="savedCount"></span></div>
+    <div class="grid" id="savedGrid"></div>
+  </section>
+
+<style>
+.list{background:var(--card);border-radius:22px;border:1px solid var(--line);padding:6px 6px;max-width:720px}
+.li{display:flex;align-items:center;gap:12px;padding:8px 12px;border-bottom:1px solid var(--line);min-height:52px}
+.li:last-child{border-bottom:0}
+.li label{flex:1;display:flex;align-items:center;gap:12px;cursor:pointer}
+.li input{width:22px;height:22px;accent-color:var(--sage-ink);flex:none}
+.li input:checked + span{text-decoration:line-through;color:var(--mute)}
+.li .from{font-size:13px;color:var(--mute)}
+.li .x{width:40px;height:40px;border-radius:50%;color:var(--mute);font-size:22px;line-height:1}
+.addrow{display:flex;gap:8px;margin:0 0 14px;max-width:720px}
+.addrow input{flex:1;height:48px;border-radius:999px;border:1px solid var(--line);background:var(--card);padding:0 18px;font:inherit;font-size:16px;color:var(--ink)}
+</style>
+  <section id="v-list" hidden>
+    <div class="sechead"><h2>Shopping list</h2><button class="btn ghost" id="clearDone" style="min-height:40px">Clear ticked</button></div>
+    <form class="addrow" id="addForm"><input id="addItem" placeholder="Add an item, e.g. fresh basil" aria-label="Add an item"><button class="btn" type="submit">Add</button></form>
+    <div class="list" id="shop"></div>
+  </section>
+</main>
+
+<style>
+.tabbar{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:none;justify-content:space-around;padding:6px 6px calc(6px + env(safe-area-inset-bottom));z-index:5}
+.tabbar button{display:grid;justify-items:center;gap:2px;font-size:12px;font-weight:700;color:var(--mute);min-width:76px;min-height:48px;padding-top:4px;position:relative}
+.tabbar svg{width:24px;height:24px}
+.tabbar button[aria-current=true]{color:var(--sage-ink)}
+.badge{position:absolute;top:0;right:16px;background:var(--peach);color:#2a1d14;font-size:11px;border-radius:999px;padding:0 6px;min-width:18px}
+@media(max-width:700px){.tabbar{display:flex}}
+@media(min-width:701px){body{padding-bottom:30px}}
+</style>
+<nav class="tabbar" aria-label="Main">
+  <button data-view="home" aria-current="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"/></svg>Recipes</button>
+  <button data-view="saved"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>Saved</button>
+  <button data-view="list"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg>List<span class="badge" id="badge" hidden></span></button>
+</nav>
+
+<style>
+.sheet{position:fixed;inset:0;z-index:10;display:none}
+.sheet.open{display:block}
+.scrim{position:absolute;inset:0;background:rgba(30,36,26,.45);animation:fade .25s}
+.panel{position:absolute;inset:auto 0 0 0;max-height:94vh;overflow-y:auto;background:var(--bg);border-radius:28px 28px 0 0;animation:up .3s ease;overscroll-behavior:contain}
+@media(min-width:900px){.panel{inset:4vh auto 4vh 50%;transform:translateX(-50%);width:min(860px,92vw);border-radius:28px;max-height:none}}
+@keyframes up{from{transform:translateY(40px);opacity:0}}@keyframes fade{from{opacity:0}}
+.ph{position:relative}
+.ph .pic{width:100%;aspect-ratio:16/8;display:block}
+.close{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;background:var(--bg);font-size:24px;line-height:1}
+.pb{padding:20px 22px 30px;display:grid;gap:18px}
+.pb h2{font-size:clamp(28px,5vw,38px)}
+.pb .lead{margin:6px 0 0;color:var(--mute)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.stat{background:var(--sage-soft);border-radius:16px;padding:10px 12px;text-align:center}
+.stat b{display:block;font-size:18px;color:var(--sage-ink)}
+.stat span{font-size:13px;color:var(--mute)}
+.cols{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:22px;align-items:start}
+@media(max-width:720px){.cols{grid-template-columns:1fr}}
+.box{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px}
+.boxhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
+.boxhead h3{font-size:21px}
+.serv{display:flex;align-items:center;gap:4px;background:var(--sage-soft);border-radius:999px;padding:3px}
+.serv button{width:38px;height:38px;border-radius:50%;background:var(--card);font-size:20px;font-weight:800;color:var(--sage-ink)}
+.serv output{min-width:64px;text-align:center;font-weight:800;font-size:14px}
+.ing{display:flex;gap:12px;align-items:flex-start;padding:9px 2px;border-bottom:1px solid var(--line);cursor:pointer}
+.ing:last-of-type{border-bottom:0}
+.ing input{width:22px;height:22px;accent-color:var(--sage-ink);flex:none;margin-top:1px}
+.ing input:checked ~ span{text-decoration:line-through;color:var(--mute)}
+.ing b{color:var(--sage-ink)}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:10px;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:36px minmax(0,1fr);gap:12px;padding:12px;border-radius:16px;cursor:pointer;transition:background .2s}
+.steps li::before{content:counter(s);width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--sage-soft);color:var(--sage-ink);font-weight:800}
+.steps li.now{background:var(--peach-soft)}
+.steps li.now::before{background:var(--peach);color:#2a1d14}
+.steps li.done{color:var(--mute)}
+.steps li.done::before{content:"✓"}
+.actions{display:flex;flex-wrap:wrap;gap:10px}
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--sage-ink);color:var(--bg);padding:12px 20px;border-radius:999px;font-weight:700;z-index:20;opacity:0;pointer-events:none;transition:opacity .25s}
+.toast.show{opacity:1}
+</style>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="rTitle">
+  <div class="scrim" id="scrim"></div>
+  <div class="panel" id="panel"></div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const R=[
+ {id:'traybake',t:'Lemon herb chicken traybake',c:'Mains',min:45,s:4,lvl:'Easy',d:'Golden chicken, soft potatoes and lemon, all in one tin.',art:['plate','#e8b48f','#f2d48a','#6f8f5c'],
+  i:[[8,'','chicken thighs'],[600,'g','baby potatoes, halved'],[2,'','lemons, sliced'],[6,'','garlic cloves'],[3,'tbsp','olive oil'],[2,'tsp','dried oregano'],[1,'tsp','salt']],
+  st:['Heat the oven to 200°C (180°C fan).','Toss potatoes, garlic and lemon with half the oil, oregano and salt in a large tin.','Nestle in the chicken skin-side up, rub with the remaining oil.','Roast for 40 minutes until the skin is crisp and the potatoes are golden.','Rest for 5 minutes, squeeze over the roasted lemon and serve.']},
+ {id:'lentil',t:'Creamy tomato lentil soup',c:'Soups',min:35,s:4,lvl:'Easy',d:'A gentle, warming bowl that tastes like a hug.',art:['bowl','#d6684f','#F7F2E8','#6f8f5c'],
+  i:[[200,'g','red lentils, rinsed'],[1,'','onion, chopped'],[2,'','carrots, diced'],[400,'g','chopped tomatoes'],[1,'l','vegetable stock'],[1,'tsp','ground cumin'],[100,'ml','coconut milk']],
+  st:['Soften the onion and carrot in a little oil for 8 minutes.','Stir in the cumin for one minute until fragrant.','Add lentils, tomatoes and stock. Simmer for 20 minutes.','Blend until smooth, stir in the coconut milk and season to taste.']},
+ {id:'banana',t:'Honey oat banana bread',c:'Baking',min:65,s:8,lvl:'Easy',d:'Moist, lightly sweet and perfect with a cup of tea.',art:['loaf','#b57b58','#e8c79a','#f2d48a'],
+  i:[[3,'','very ripe bananas'],[80,'ml','melted butter or oil'],[90,'g','honey'],[2,'','eggs'],[200,'g','plain flour'],[60,'g','rolled oats'],[1,'tsp','baking soda'],[1,'tsp','cinnamon']],
+  st:['Heat the oven to 175°C and line a loaf tin.','Mash the bananas, then whisk in butter, honey and eggs.','Fold in flour, oats, baking soda and cinnamon until just combined.','Pour into the tin, scatter a few oats on top.','Bake for 50 minutes, until a skewer comes out clean. Cool before slicing.']},
+ {id:'pesto',t:'Garden pesto pasta',c:'Mains',min:20,s:2,lvl:'Easy',d:'Fresh basil, toasted nuts and silky pasta in twenty minutes.',art:['bowl','#a9c27c','#f2e2a8','#5d7a4c'],
+  i:[[200,'g','pasta'],[40,'g','fresh basil'],[30,'g','pine nuts or walnuts'],[30,'g','grated hard cheese'],[1,'','garlic clove'],[60,'ml','olive oil'],[100,'g','cherry tomatoes']],
+  st:['Cook the pasta in well-salted water until al dente.','Toast the nuts in a dry pan until golden.','Blend basil, nuts, cheese, garlic and oil into a loose paste.','Toss the pasta with pesto and a splash of cooking water. Top with halved tomatoes.']},
+ {id:'curry',t:'Spiced chickpea curry',c:'Mains',min:30,s:4,lvl:'Easy',d:'Comforting, fragrant and ready on a weeknight.',art:['bowl','#e0a14a','#F7F2E8','#6f8f5c'],
+  i:[[2,'','cans chickpeas, drained'],[1,'','onion, chopped'],[3,'','garlic cloves'],[1,'tbsp','grated ginger'],[2,'tbsp','curry powder'],[400,'ml','coconut milk'],[100,'g','spinach']],
+  st:['Fry the onion until soft and golden, about 8 minutes.','Add garlic, ginger and curry powder. Cook for one minute.','Pour in coconut milk and chickpeas. Simmer for 15 minutes.','Stir through the spinach until wilted. Serve with rice or warm bread.']},
+ {id:'crumble',t:'Peach and almond crumble',c:'Desserts',min:50,s:6,lvl:'Easy',d:'Juicy baked peaches under a buttery, nutty topping.',art:['dish','#D49A76','#e8c79a','#b57b58'],
+  i:[[6,'','ripe peaches, sliced'],[2,'tbsp','brown sugar'],[1,'tsp','vanilla extract'],[120,'g','plain flour'],[80,'g','cold butter, cubed'],[60,'g','brown sugar'],[40,'g','flaked almonds']],
+  st:['Heat the oven to 180°C.','Toss peaches with 2 tbsp sugar and vanilla in a baking dish.','Rub flour and butter together into crumbs, then stir in sugar and almonds.','Scatter over the fruit and bake for 35 minutes until golden and bubbling.']},
+ {id:'shakshuka',t:'Simple shakshuka',c:'Breakfast',min:25,s:2,lvl:'Easy',d:'Eggs gently poached in a rich pepper and tomato sauce.',art:['pan','#c4553f','#F7F2E8','#5d7a4c'],
+  i:[[1,'','red pepper, sliced'],[1,'','onion, sliced'],[2,'','garlic cloves'],[400,'g','chopped tomatoes'],[1,'tsp','paprika'],[1,'tsp','cumin'],[4,'','eggs'],[1,'tbsp','fresh parsley']],
+  st:['Soften the onion and pepper in oil for 8 minutes.','Add garlic and spices, then the tomatoes. Simmer for 8 minutes.','Make four wells and crack in the eggs.','Cover and cook for 5 to 7 minutes until the whites are set. Scatter with parsley.']},
+ {id:'oats',t:'Vanilla overnight oats',c:'Breakfast',min:5,s:1,lvl:'Easy',d:'Make it tonight, enjoy a calm breakfast tomorrow.',art:['jar','#F7F2E8','#e8c79a','#D49A76'],
+  i:[[50,'g','rolled oats'],[120,'ml','milk of choice'],[60,'g','yoghurt'],[1,'tsp','honey'],[0.5,'tsp','vanilla extract'],[1,'','handful of berries']],
+  st:['Stir oats, milk, yoghurt, honey and vanilla in a jar.','Cover and chill overnight, or at least 4 hours.','Top with berries in the morning and enjoy cold.']},
+ {id:'minestrone',t:'Cosy vegetable minestrone',c:'Soups',min:40,s:4,lvl:'Easy',d:'A pot full of vegetables, beans and little pasta.',art:['bowl','#d98a5a','#f2d48a','#6f8f5c'],
+  i:[[1,'','onion'],[2,'','carrots'],[2,'','celery sticks'],[400,'g','chopped tomatoes'],[1,'l','vegetable stock'],[400,'g','cannellini beans'],[80,'g','small pasta']],
+  st:['Dice the vegetables and soften in oil for 10 minutes.','Add tomatoes and stock, simmer for 15 minutes.','Add beans and pasta, cook 10 minutes more until tender.','Season and finish with a drizzle of olive oil.']}
+];
+const CATS=['All','Breakfast','Mains','Soups','Baking','Desserts'];
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};
+const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+let favs=new Set(load('hk-favs',['pesto','crumble'])),shop=load('hk-shop',[]),cat='All',q='';
+
+function art(a,cls){
+  const [k,c1,c2,c3]=a,bg='var(--sage-soft)';
+  const tbl='<rect width="320" height="240" fill="'+bg+'"/><ellipse cx="160" cy="200" rx="120" ry="16" fill="#000" opacity=".07"/>';
+  let s='';
+  if(k==='bowl')s='<path d="M60 120h200a100 80 0 0 1-200 0z" fill="#F7F2E8"/><path d="M60 120h200a100 80 0 0 1-200 0z" fill="none" stroke="#e0d6c2" stroke-width="3"/><ellipse cx="160" cy="120" rx="100" ry="18" fill="'+c1+'"/><circle cx="130" cy="116" r="8" fill="'+c2+'"/><circle cx="178" cy="122" r="6" fill="'+c2+'"/><path d="M150 112q10-12 22-4M190 114q8-10 18-2" stroke="'+c3+'" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M140 86c-6-10 6-16 0-28M170 82c-6-10 6-16 0-28" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" opacity=".7"/>';
+  if(k==='plate')s='<ellipse cx="160" cy="140" rx="120" ry="52" fill="#F7F2E8" stroke="#e0d6c2" stroke-width="3"/><ellipse cx="160" cy="136" rx="92" ry="36" fill="#fffaf0"/><ellipse cx="130" cy="130" rx="34" ry="20" fill="'+c1+'"/><ellipse cx="190" cy="138" rx="30" ry="18" fill="#c98c66"/><circle cx="120" cy="150" r="10" fill="'+c2+'"/><circle cx="210" cy="118" r="11" fill="'+c2+'"/><circle cx="210" cy="118" r="6" fill="#fff4c7"/><path d="M150 152q10-10 20 0M170 118q8-8 16 0" stroke="'+c3+'" stroke-width="5" fill="none" stroke-linecap="round"/>';
+  if(k==='loaf')s='<rect x="70" y="150" width="190" height="30" rx="8" fill="#a46e4e"/><path d="M80 155v-40q0-40 80-40t80 40v40z" fill="'+c1+'"/><path d="M100 100q60-30 120 0" stroke="'+c2+'" stroke-width="10" fill="none" stroke-linecap="round"/><rect x="250" y="120" width="34" height="60" rx="4" fill="#e8c79a"/><path d="M250 120h34" stroke="'+c1+'" stroke-width="8"/><circle cx="110" cy="90" r="4" fill="'+c3+'"/><circle cx="200" cy="86" r="4" fill="'+c3+'"/><circle cx="160" cy="80" r="4" fill="'+c3+'"/>';
+  if(k==='dish')s='<rect x="60" y="100" width="200" height="80" rx="20" fill="#F7F2E8" stroke="#e0d6c2" stroke-width="3"/><path d="M70 110q20-24 40-6q20-22 40-4q20-22 40-4q20-22 40-4q20-20 30 6v8H70z" fill="'+c2+'"/><circle cx="110" cy="112" r="10" fill="'+c1+'"/><circle cx="170" cy="108" r="10" fill="'+c1+'"/><circle cx="220" cy="114" r="9" fill="'+c1+'"/><path d="M100 104l10 4M150 100l10 4M200 104l10 4" stroke="'+c3+'" stroke-width="4" stroke-linecap="round"/>';
+  if(k==='pan')s='<rect x="232" y="128" width="70" height="14" rx="7" fill="#4d4a44"/><circle cx="150" cy="135" r="92" fill="#4d4a44"/><circle cx="150" cy="135" r="80" fill="'+c1+'"/><g fill="'+c2+'"><circle cx="120" cy="110" r="20"/><circle cx="182" cy="112" r="20"/><circle cx="118" cy="164" r="20"/><circle cx="180" cy="164" r="20"/></g><g fill="#f2b632"><circle cx="122" cy="112" r="8"/><circle cx="184" cy="114" r="8"/><circle cx="120" cy="166" r="8"/><circle cx="182" cy="166" r="8"/></g><path d="M150 135l6-6M140 92l6 4M206 140l6-4" stroke="'+c3+'" stroke-width="5" stroke-linecap="round"/>';
+  if(k==='jar')s='<rect x="110" y="60" width="100" height="20" rx="6" fill="#c9bfa8"/><rect x="104" y="78" width="112" height="112" rx="22" fill="#fffaf0" stroke="#e0d6c2" stroke-width="3"/><rect x="110" y="120" width="100" height="64" rx="16" fill="'+c2+'"/><rect x="110" y="98" width="100" height="26" fill="'+c1+'"/><circle cx="135" cy="96" r="9" fill="#7a3d6b"/><circle cx="160" cy="92" r="9" fill="#c4553f"/><circle cx="184" cy="97" r="9" fill="#7a3d6b"/>';
+  return '<svg class="'+(cls||'pic')+'" viewBox="0 0 320 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true">'+tbl+s+'</svg>';
+}
+const clock='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>';
+const ppl='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6M16 4.5a3.5 3.5 0 0 1 0 7M18 14c2 .7 3 3 3 6"/></svg>';
+const heartSvg='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>';
+const time=m=>m<60?m+' min':Math.floor(m/60)+' hr'+(m%60?' '+m%60+' min':'');
+
+function card(r){
+  return '<article class="card open" data-id="'+r.id+'" tabindex="0" role="button" aria-label="Open '+esc(r.t)+'" style="cursor:pointer">'+art(r.art)+'<div class="body"><h3>'+esc(r.t)+'</h3><div class="meta"><span>'+clock+time(r.min)+'</span><span>'+ppl+r.s+' servings</span></div></div><span class="tag">'+r.c+'</span><button class="heart" data-fav="'+r.id+'" aria-pressed="'+favs.has(r.id)+'" aria-label="Save '+esc(r.t)+'">'+heartSvg+'</button></article>';
+}
+function render(){
+  $('#chips').innerHTML=CATS.map(c=>'<button aria-pressed="'+(c===cat)+'" data-cat="'+c+'">'+c+'</button>').join('');
+  const term=q.trim().toLowerCase();
+  const list=R.filter(r=>(cat==='All'||r.c===cat)&&(!term||(r.t+' '+r.d+' '+r.i.map(x=>x[2]).join(' ')).toLowerCase().includes(term)));
+  const showFeat=cat==='All'&&!term;
+  $('#feature').hidden=!showFeat;
+  $('#gridTitle').textContent=term?'Results for “'+q.trim()+'”':cat==='All'?'All recipes':cat;
+  $('#count').textContent=list.length+' recipe'+(list.length===1?'':'s');
+  $('#grid').innerHTML=list.length?list.map(card).join(''):'<div class="empty">Nothing found. Try another ingredient, like “lemon” or “oats”.</div>';
+  const sv=R.filter(r=>favs.has(r.id));
+  $('#savedCount').textContent=sv.length+' saved';
+  $('#savedGrid').innerHTML=sv.length?sv.map(card).join(''):'<div class="empty">Tap the heart on any recipe to keep it here.</div>';
+  renderShop();
+}
+function feature(){
+  const h=new Date().getHours(),pick=h<11?R[7]:h<16?R[3]:R[4];
+  $('#greet').textContent=(h<12?'Good morning':h<18?'Good afternoon':'Good evening')+'. What’s cooking?';
+  const f=$('#feature');f.dataset.id=pick.id;f.className='feature open';
+  f.innerHTML=art(pick.art)+'<div class="txt"><span class="kick">Tonight’s pick</span><h3>'+esc(pick.t)+'</h3><p>'+esc(pick.d)+'</p><div class="meta"><span>'+clock+time(pick.min)+'</span><span>'+ppl+pick.s+' servings</span><span>'+pick.lvl+'</span></div><span class="btn">Start cooking</span></div>';
+}
+function fmt(n){if(n>=10)return Math.round(n);const w=Math.floor(n),f=n-w,fr=[[.25,'¼'],[.33,'⅓'],[.5,'½'],[.67,'⅔'],[.75,'¾']];
+  if(f<.12)return w||'';if(f>.88)return w+1;let b=fr.reduce((a,c)=>Math.abs(c[0]-f)<Math.abs(a[0]-f)?c:a);return (w||'')+b[1];}
+let cur=null,serv=1,stepNow=0,lastFocus=null;
+function openR(id){
+  cur=R.find(r=>r.id===id);if(!cur)return;serv=cur.s;stepNow=0;lastFocus=document.activeElement;
+  $('#panel').innerHTML='<div class="ph">'+art(cur.art)+'<button class="close" id="close" aria-label="Close">×</button></div><div class="pb"><div><span class="small" style="font-weight:800;color:var(--sage-ink)">'+cur.c+'</span><h2 id="rTitle">'+esc(cur.t)+'</h2><p class="lead">'+esc(cur.d)+'</p></div><div class="stats"><div class="stat"><b>'+time(cur.min)+'</b><span>Total time</span></div><div class="stat"><b>'+cur.i.length+'</b><span>Ingredients</span></div><div class="stat"><b>'+cur.lvl+'</b><span>Difficulty</span></div></div><div class="actions"><button class="btn" id="toList">Add to shopping list</button><button class="btn ghost" id="favD" aria-pressed="'+favs.has(cur.id)+'"></button></div><div class="cols"><div class="box"><div class="boxhead"><h3>Ingredients</h3><div class="serv"><button id="minus" aria-label="Fewer servings">−</button><output id="servOut"></output><button id="plus" aria-label="More servings">+</button></div></div><div id="ings"></div></div><div class="box"><div class="boxhead"><h3>Method</h3><span class="small">Tap a step to move on</span></div><ol class="steps" id="steps"></ol></div></div></div>';
+  drawIngs();drawSteps();favLabel();
+  $('#sheet').classList.add('open');document.body.style.overflow='hidden';$('#panel').scrollTop=0;$('#close').focus();
+}
+function favLabel(){const b=$('#favD');if(b){b.textContent=favs.has(cur.id)?'Saved ♥':'Save recipe';b.setAttribute('aria-pressed',favs.has(cur.id))}}
+function drawIngs(){
+  $('#servOut').textContent=serv+(serv===1?' serving':' servings');
+  const k=serv/cur.s;
+  $('#ings').innerHTML=cur.i.map((x,n)=>'<label class="ing"><input type="checkbox"><span><b>'+fmt(x[0]*k)+(x[1]?' '+x[1]:'')+'</b> '+esc(x[2])+'</span></label>').join('');
+}
+function drawSteps(){$('#steps').innerHTML=cur.st.map((s,n)=>'<li class="'+(n<stepNow?'done':n===stepNow?'now':'')+'" data-step="'+n+'">'+esc(s)+'</li>').join('')}
+function closeR(){$('#sheet').classList.remove('open');document.body.style.overflow='';cur=null;lastFocus&&lastFocus.focus&&lastFocus.focus()}
+function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('show');clearTimeout(toast.h);toast.h=setTimeout(()=>el.classList.remove('show'),1800)}
+function toggleFav(id){favs.has(id)?favs.delete(id):favs.add(id);save('hk-favs',[...favs]);render();favLabel()}
+function renderShop(){
+  $('#shop').innerHTML=shop.length?shop.map((x,n)=>'<div class="li"><label><input type="checkbox" data-tick="'+n+'"'+(x.d?' checked':'')+'><span>'+esc(x.n)+(x.f?'<br><span class="from">for '+esc(x.f)+'</span>':'')+'</span></label><button class="x" data-del="'+n+'" aria-label="Remove '+esc(x.n)+'">×</button></div>').join(''):'<div class="empty" style="border:0">Your list is empty. Open a recipe and tap “Add to shopping list”.</div>';
+  const left=shop.filter(x=>!x.d).length,b=$('#badge');b.hidden=!left;b.textContent=left;
+}
+function view(v){
+  ['home','saved','list'].forEach(k=>$('#v-'+k).hidden=k!==v);
+  $$('[data-view]').forEach(b=>b.setAttribute('aria-current',b.dataset.view===v));
+  if(location.hash.slice(1)!==v)history.replaceState(null,'','#'+v);
+  window.scrollTo({top:v==='home'?0:$('main').offsetTop-10});
+}
+
+document.addEventListener('click',e=>{
+  const t=e.target;
+  const fav=t.closest('[data-fav]');if(fav){toggleFav(fav.dataset.fav);return}
+  const op=t.closest('.open');if(op){openR(op.dataset.id);return}
+  const c=t.closest('[data-cat]');if(c){cat=c.dataset.cat;render();return}
+  const v=t.closest('[data-view]');if(v){view(v.dataset.view);return}
+  const d=t.closest('[data-del]');if(d){shop.splice(+d.dataset.del,1);save('hk-shop',shop);renderShop();return}
+  if(t.id==='close'||t.id==='scrim'){closeR();return}
+  if(t.id==='plus'&&serv<24){serv++;drawIngs();return}
+  if(t.id==='minus'&&serv>1){serv--;drawIngs();return}
+  if(t.id==='favD'){toggleFav(cur.id);return}
+  const st=t.closest('[data-step]');if(st){const n=+st.dataset.step;stepNow=n===stepNow?n+1:n;drawSteps();if(stepNow>=cur.st.length)toast('All done. Enjoy your meal!');return}
+  if(t.id==='toList'){const k=serv/cur.s;let added=0;cur.i.forEach(x=>{const n=((fmt(x[0]*k)+(x[1]?' '+x[1]:'')).trim()+' '+x[2]).trim();if(!shop.some(s=>s.n===n)){shop.push({n,f:cur.t,d:false});added++}});save('hk-shop',shop);renderShop();toast(added?added+' items added to your list':'Already on your list');return}
+  if(t.id==='clearDone'){shop=shop.filter(x=>!x.d);save('hk-shop',shop);renderShop();return}
+});
+document.addEventListener('change',e=>{const n=e.target.dataset.tick;if(n!==undefined){shop[+n].d=e.target.checked;save('hk-shop',shop);renderShop()}});
+$('#q').addEventListener('input',e=>{q=e.target.value;if(q&&$('#v-home').hidden)view('home');render()});
+$('#addForm').addEventListener('submit',e=>{e.preventDefault();const v=$('#addItem').value.trim();if(!v)return;shop.push({n:v,f:'',d:false});save('hk-shop',shop);$('#addItem').value='';renderShop()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&cur)closeR();if(e.key==='Enter'&&e.target.matches('article.open'))openR(e.target.dataset.id)});
+window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(['home','saved','list'].includes(h))view(h)});
+
+feature();render();
+const h0=location.hash.slice(1);if(['saved','list'].includes(h0))view(h0);
+}
+</script>
+</body>
+</html>
